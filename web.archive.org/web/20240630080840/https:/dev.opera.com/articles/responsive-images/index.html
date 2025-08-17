@@ -1,0 +1,277 @@
+<!DOCTYPE html><html class="no-js" lang="en"><head><script type="text/javascript" src="../../../../../../_static/js/bundle-playback.js?v=HxkREWBo" charset="utf-8"></script>
+<script type="text/javascript" src="../../../../../../_static/js/wombat.js?v=txqj7nKC" charset="utf-8"></script>
+<script>window.RufflePlayer=window.RufflePlayer||{};window.RufflePlayer.config={"autoplay":"on","unmuteOverlay":"hidden"};</script>
+<script type="text/javascript" src="../../../../../../_static/js/ruffle/ruffle.js"></script>
+<script type="text/javascript">
+    __wm.init("https://web.archive.org/web");
+  __wm.wombat("https://dev.opera.com/articles/responsive-images/","20240630080840","https://web.archive.org/","web","/_static/",
+	      "1719734920");
+</script>
+<link rel="stylesheet" type="text/css" href="../../../../../../_static/css/banner-styles.css?v=S1zqJCYt" />
+<link rel="stylesheet" type="text/css" href="../../../../../../_static/css/iconochive.css?v=3PDvdIFv" />
+<!-- End Wayback Rewrite JS Include -->
+<meta charset="utf-8"><title>Dev.Opera — Responsive Images: Use Cases and Documented Code Snippets to Get You Started</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../../../../20240630080840cs_/https:/dev.opera.com/styles/2b9a6c57.css"><link rel="manifest" href="../../.webmanifest"><link rel="alternate" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/feed/" type="application/atom+xml" title="Dev.Opera"><link rel="alternate" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/feed/articles/" type="application/atom+xml" title="Dev.Opera Articles"><link rel="alternate" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/feed/blog/" type="application/atom+xml" title="Dev.Opera Blog"></head><body><header class="header"><span class="header__logo"><a class="header__logo-type" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/">Dev.<span class="header__logo-opera">Opera</span></a></span><nav><ul class="header__menu"><li><a class="header__menu-link" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/blog/">Blog</a></li><li><a class="header__menu-link" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/articles/">Articles</a></li><li><a class="header__menu-link" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/extensions/">Extensions</a></li></ul></nav><form action="https://web.archive.org/web/20240630080840/https://dev.opera.com/search/" method="get"><fieldset class="header__search"><input class="header__search-field" type="search" name="q" placeholder="Search Dev.Opera" required></fieldset></form></header><main class="layout"><div class="layout__content layout__content--entry"><article role="main" lang="en"><h1 class="content__title">Responsive Images: Use Cases and Documented Code Snippets to Get You Started</h1><div class="content"><style>.feature {
+		display:inline-block;
+		padding:1px 10px;
+		}
+	.feature--false {
+		background:#EEE;
+		}
+	.feature--true {
+		background:#00A700;
+		color:#FFF;
+		}</style><h2 id="introduction">Introduction</h2><p>Finally, true responsive images are becoming a reality on the web — in pure HTML, without convoluted hacks. The <code class="highlighter-rouge">&lt;picture&gt;</code> element and a couple of new attributes for the <code class="highlighter-rouge">&lt;img&gt;</code> element are behind a flag in Chromium 37 and shipping in Chromium 38 (so coming soon in Opera), in <a href="https://web.archive.org/web/20240630080840/https://bugzilla.mozilla.org/show_bug.cgi?id=870022">Firefox Nightly</a> and are being <a href="https://web.archive.org/web/20240630080840/https://bugs.webkit.org/show_bug.cgi?id=134634">implemented in WebKit</a> (although it remains to be seen if Apple will ship it in the next version of Safari).</p><p>The new <code class="highlighter-rouge">&lt;picture&gt;</code> element can be verbose and confusing, because it solves a range of use cases. To help you match your requirements to the responsive image syntax, we’ve prepared this article full of examples.</p><h2 id="four-questions">Four questions</h2><p>Before you start using responsive images in your design, you always have to answer the following four questions:</p><ul><li>Do I want my image <strong>sizes</strong> to change depending on my responsive design rules?</li><li>Do I want to optimize for high-<strong>dpi</strong> screens?</li><li>Do I want to serve images with different <strong>mime</strong> types to browsers that support them?</li><li>Do I want to serve different <strong>art</strong> depending on certain contextual factors?</li></ul><p>In the examples below, we’re referring to these questions with the keywords <strong>sizes</strong>, <strong>dpi</strong>, <strong>mime</strong> and <strong>art</strong>, respectively, and then for each combination of answers, we show a snippet of example code with a short explanation. When creating these examples, I had <a href="https://web.archive.org/web/20240630080840/http://commons.wikimedia.org/wiki/File:Full_Opera_by_night.jpg">this night shot of the Oslo Opera house</a> in my head — it might be useful for your reference.</p><figure class="figure"><img class="figure__media" src="../../../../../20240630080840im_/https:/dev.opera.com/articles/responsive-images/opera-house.jpg" alt="The Opera House in Oslo at night"><figcaption class="figure__caption">The Opera House in Oslo at night</figcaption></figure><h2 id="things-to-keep-in-mind">Things to keep in mind</h2><p>Before you start looking at the different examples though, here are a couple of things to keep in mind:</p><ul><li><code class="highlighter-rouge">&lt;picture&gt;</code> <em>requires</em> <code class="highlighter-rouge">&lt;img&gt;</code> as its last child. Without that, nothing is displayed. This is good for accessibility as there is just one traditional place for your alternate text, and it’s great for fallback content in old browsers, which just show the <code class="highlighter-rouge">&lt;img&gt;</code> element.</li><li>Think of <code class="highlighter-rouge">&lt;picture&gt;</code>, <code class="highlighter-rouge">sizes</code> and <code class="highlighter-rouge">srcset</code> attributes as overriding the <code class="highlighter-rouge">src</code> of the <code class="highlighter-rouge">&lt;img&gt;</code>. Check <code class="highlighter-rouge">currentSrc</code> in JavaScript to see what’s chosen by the browser. Old browsers will just use <code class="highlighter-rouge">&lt;img src&gt;</code> of course, so you’d use something like <code class="highlighter-rouge">image.currentSrc || image.src</code> to handle all cases.</li><li>The <code class="highlighter-rouge">srcset</code> and <code class="highlighter-rouge">sizes</code> list is a hint to browsers, not a command. For example, a device with a device-pixel-ratio of 1.5 is free to use either the 1x or 2x image, depending on what it knows about its capabilities, the network, etc.</li><li><code class="highlighter-rouge">&lt;img sizes="(max-width: 30em) 100vw …"&gt;</code> says: if this “media query” is true, show the image with a <code class="highlighter-rouge">100vw</code> width. The first true “media query” wins, so source order matters.</li></ul><h2 id="art-direction-use-case">Art direction use case</h2><p><span class="feature feature--false">sizes</span> <span class="feature feature--false">dpi</span> <span class="feature feature--false">mime</span> <span class="feature feature--true">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;picture&gt;
+	&lt;source
+		media="(min-width: 1024px)"
+		srcset="opera-fullshot.jpg"&gt;
+	&lt;img
+		src="opera-closeup.jpg" alt="The Oslo Opera House"&gt;
+&lt;/picture&gt;
+</code></pre></div><p>For browser windows with a width of 1024 CSS pixels and wider, a full-shot photo is used; smaller browser windows get a close-up photo.</p><h2 id="different-image-types-use-case">Different image types use case</h2><p><span class="feature feature--false">sizes</span> <span class="feature feature--false">dpi</span> <span class="feature feature--true">mime</span> <span class="feature feature--false">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;picture&gt;
+	&lt;source
+		srcset="opera.webp"
+		type="image/webp"&gt;
+	&lt;img
+		src="opera.jpg" alt="The Oslo Opera House"&gt;
+&lt;/picture&gt;
+</code></pre></div><p>Browsers that support WebP get a WebP image; other browsers get JPG.</p><h2 id="different-image-types--art-direction-use-case">Different image types &amp; art direction use case</h2><p><span class="feature feature--false">sizes</span> <span class="feature feature--false">dpi</span> <span class="feature feature--true">mime</span> <span class="feature feature--true">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;picture&gt;
+	&lt;source
+		media="(min-width: 1024px)"
+		srcset="opera-fullshot.webp"
+		type="image/webp"&gt;
+	&lt;source
+		media="(min-width: 1024px)"
+		srcset="opera-fullshot.jpg"&gt;
+	&lt;source
+		srcset="opera-closeup.webp"
+		type="image/webp"&gt;
+	&lt;img
+		src="opera-closeup.jpg" alt="The Oslo Opera House"&gt;
+&lt;/picture&gt;
+</code></pre></div><p>For browser windows with a width of 1024 CSS pixels and wider, a full-shot photo is used; smaller browser windows get a close-up photo. This photo is served as WebP to browsers that support it; other browsers get JPG.</p><h2 id="high-dpi-images-use-case">High-DPI images use case</h2><p><span class="feature feature--false">sizes</span> <span class="feature feature--true">dpi</span> <span class="feature feature--false">mime</span> <span class="feature feature--false">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;img
+	src="opera-1x.jpg" alt="The Oslo Opera House"
+	srcset="opera-2x.jpg 2x, opera-3x.jpg 3x"&gt;
+</code></pre></div><p>Browsers on devices with high-DPI screens get a high resolution image; other browsers get a normal image.</p><h2 id="high-dpi-images--art-direction-use-case">High-DPI images &amp; art direction use case</h2><p><span class="feature feature--false">sizes</span> <span class="feature feature--true">dpi</span> <span class="feature feature--false">mime</span> <span class="feature feature--true">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;picture&gt;
+	&lt;source
+		media="(min-width: 1024px)"
+		srcset="opera-fullshot-1x.jpg 1x,
+				opera-fullshot-2x.jpg 2x,
+				opera-fullshot-3x.jpg 3x"&gt;
+	&lt;img
+		src="opera-closeup-1x.jpg" alt="The Oslo Opera House"
+		srcset="opera-closeup-2x.jpg 2x,
+				opera-closeup-3x.jpg 3x"&gt;
+&lt;/picture&gt;
+</code></pre></div><p>For browser windows with a width of 1024 CSS pixels and wider, a full-shot photo is used; smaller browser windows get a close-up photo. In addition, these photos are served as high-resolution images to browsers on devices with high-DPI screens; other browsers get a normal image.</p><h2 id="high-dpi-images--different-image-types-use-case">High-DPI images &amp; different image types use case</h2><p><span class="feature feature--false">sizes</span> <span class="feature feature--true">dpi</span> <span class="feature feature--true">mime</span> <span class="feature feature--false">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;picture&gt;
+	&lt;source
+		srcset="opera-1x.webp 1x,
+				opera-2x.webp 2x,
+				opera-3x.webp 3x"
+		type="image/webp"&gt;
+	&lt;img
+		src="opera-1x.jpg" alt="The Oslo Opera House"
+		srcset="opera-2x.jpg 2x,
+				opera-3x.jpg 3x"&gt;
+&lt;/picture&gt;
+</code></pre></div><p>Browsers on devices with high-DPI screens get an image with twice or even three times the amount of pixels; other browsers get a normal image. These photos are served as WebP to browsers that support it; other browsers get JPG.</p><h2 id="high-dpi-images-different-image-types--art-direction-use-case">High-DPI images, different image types &amp; art direction use case</h2><p><span class="feature feature--false">sizes</span> <span class="feature feature--true">dpi</span> <span class="feature feature--true">mime</span> <span class="feature feature--true">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;picture&gt;
+	&lt;source
+		media="(min-width: 1024px)"
+		srcset="opera-fullshot-1x.webp 1x,
+				opera-fullshot-2x.webp 2x,
+				opera-fullshot-3x.webp 3x"
+		type="image/webp"&gt;
+	&lt;source
+		media="(min-width: 1024px)"
+		srcset="opera-fullshot-1x.jpg 1x,
+				opera-fullshot-2x.jpg 2x,
+				opera-fullshot-3x.jpg 3x"&gt;
+	&lt;source
+		srcset="opera-closeup-1x.webp 1x,
+				opera-closeup-2x.webp 2x,
+				opera-closeup-3x.webp 3x"
+		type="image/webp"&gt;
+	&lt;img
+		src="opera-closeup-1x.jpg" alt="The Oslo Opera House"
+		srcset="opera-closeup-2x.jpg 2x,
+				opera-closeup-3x.jpg 3x"&gt;
+&lt;/picture&gt;
+</code></pre></div><p>For browser windows with a width of 1024 CSS pixels and wider, a full-shot photo is used; smaller browser windows get a close-up photo. In addition, these photos are served as high-resolution images to browsers on devices with high-DPI screens; other browsers get a normal image. They are also served as WebP to browsers that support it; other browsers get JPG.</p><h2 id="changing-image-sizes-use-case">Changing image sizes use case</h2><p><span class="feature feature--true">sizes</span> <span class="feature feature--false">dpi</span> <span class="feature feature--false">mime</span> <span class="feature feature--false">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;img
+	src="opera-400.jpg" alt="The Oslo Opera House"
+	sizes="(min-width: 640px) 60vw, 100vw"
+	srcset="opera-200.jpg 200w,
+			opera-400.jpg 400w,
+			opera-800.jpg 800w,
+			opera-1200.jpg 1200w"&gt;
+</code></pre></div><p>For browser windows with a width of 640 CSS pixels and wider, a photo with a width of 60% of the viewport width is used; for less wide browser windows, a photo with a width that is equal to the full viewport width is used. The browser picks the optional image from a selection of images with widths of 200px, 400px, 800px and 1200px, keeping in mind image width and screen DPI.</p><h2 id="changing-image-sizes--art-direction-use-case">Changing image sizes &amp; art direction use case</h2><p><span class="feature feature--true">sizes</span> <span class="feature feature--false">dpi</span> <span class="feature feature--false">mime</span> <span class="feature feature--true">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;picture&gt;
+	&lt;source
+		media="(min-width: 1280px)"
+		sizes="50vw"
+		srcset="opera-fullshot-200.jpg 200w,
+				opera-fullshot-400.jpg 400w,
+				opera-fullshot-800.jpg 800w,
+				opera-fullshot-1200.jpg 1200w"&gt;
+	&lt;img
+		src="opera-closeup-400.jpg" alt="The Oslo Opera House"
+		sizes="(min-width: 640px) 60vw, 100vw"
+		srcset="opera-closeup-200.jpg 200w,
+				opera-closeup-400.jpg 400w,
+				opera-closeup-800.jpg 800w,
+				opera-closeup-1200.jpg 1200w"&gt;
+&lt;/picture&gt;
+</code></pre></div><p>For browser windows with a width of 1280 CSS pixels and wider, a full-shot photo with a width of 50% of the viewport width is used; for browser windows with a width of 640-1279 CSS pixels, a photo with a width of 60% of the viewport width is used; for less wide browser windows, a photo with a width that is equal to the full viewport width is used. In each case, the browser picks the optional image from a selection of images with widths of 200px, 400px, 800px and 1200px, keeping in mind image width and screen DPI.</p><h2 id="changing-image-sizes--different-image-types-use-case">Changing image sizes &amp; different image types use case</h2><p><span class="feature feature--true">sizes</span> <span class="feature feature--false">dpi</span> <span class="feature feature--true">mime</span> <span class="feature feature--false">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;picture&gt;
+	&lt;source
+		sizes="(min-width: 640px) 60vw, 100vw"
+		srcset="opera-200.webp 200w,
+				opera-400.webp 400w,
+				opera-800.webp 800w,
+				opera-1200.webp 1200w"
+		type="image/webp"&gt;
+	&lt;img
+		src="opera-400.jpg" alt="The Oslo Opera House"
+		sizes="(min-width: 640px) 60vw, 100vw"
+		srcset="opera-200.jpg 200w,
+				opera-400.jpg 400w,
+				opera-800.jpg 800w,
+				opera-1200.jpg 1200w"&gt;
+&lt;/picture&gt;
+</code></pre></div><p>For browser windows with a width of 640 CSS pixels and wider, a photo with a width of 60% of the viewport width is used; for less wide browser windows, a photo with a width that is equal to the full viewport width is used. The browser picks the optional image from a selection of images with widths of 200px, 400px, 800px and 1200px, keeping in mind image width and screen DPI. These photos are served as WebP to browsers that support it; other browsers get JPG.</p><h2 id="changing-image-sizes-different-image-types--art-direction-use-case">Changing image sizes, different image types &amp; art direction use case</h2><p><span class="feature feature--true">sizes</span> <span class="feature feature--false">dpi</span> <span class="feature feature--true">mime</span> <span class="feature feature--true">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;picture&gt;
+	&lt;source
+		media="(min-width: 1280px)"
+		sizes="50vw"
+		srcset="opera-fullshot-200.webp 200w,
+				opera-fullshot-400.webp 400w,
+				opera-fullshot-800.webp 800w,
+				opera-fullshot-1200.webp 1200w"
+		type="image/webp"&gt;
+	&lt;source
+		sizes="(min-width: 640px) 60vw, 100vw"
+		srcset="opera-closeup-200.webp 200w,
+				opera-closeup-400.webp 400w,
+				opera-closeup-800.webp 800w,
+				opera-closeup-1200.webp 1200w"
+		type="image/webp"&gt;
+	&lt;source
+		media="(min-width: 1280px)"
+		sizes="50vw"
+		srcset="opera-fullshot-200.jpg 200w,
+				opera-fullshot-400.jpg 400w,
+				opera-fullshot-800.jpg 800w,
+				opera-fullshot-1200.jpg 1200w"&gt;
+	&lt;img
+		src="opera-closeup-400.jpg" alt="The Oslo Opera House"
+		sizes="(min-width: 640px) 60vw, 100vw"
+		srcset="opera-closeup-200.jpg 200w,
+				opera-closeup-400.jpg 400w,
+				opera-closeup-800.jpg 800w,
+				opera-closeup-1200.jpg 1200w"&gt;
+&lt;/picture&gt;
+</code></pre></div><p>For browser windows with a width of 1280 CSS pixels and wider, a full-shot photo with a width of 50% of the viewport width is used; for browser windows with a width of 640-1279 CSS pixels, a photo with a width of 60% of the viewport width is used; for less wide browser windows, a photo with a width that is equal to the full viewport width is used. In each case, the browser picks the optional image from a selection of images with widths of 200px, 400px, 800px and 1200px, keeping in mind image width and screen DPI. These photos are served as WebP to browsers that support it; other browsers get JPG.</p><h2 id="changing-image-sizes--high-dpi-images-use-case">Changing image sizes &amp; high-DPI images use case</h2><p><span class="feature feature--true">sizes</span> <span class="feature feature--true">dpi</span> <span class="feature feature--false">mime</span> <span class="feature feature--false">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;img
+	src="opera-400.jpg" alt="The Oslo Opera House"
+	sizes="(min-width: 640px) 60vw, 100vw"
+	srcset="opera-200.jpg 200w,
+			opera-400.jpg 400w,
+			opera-800.jpg 800w,
+			opera-1200.jpg 1200w,
+			opera-1600.jpg 1600w,
+			opera-2000.jpg 2000w"&gt;
+</code></pre></div><p>For browser windows with a width of 640 CSS pixels and wider, a photo with a width of 60% of the viewport width is used; for less wide browser windows, a photo with a width that is equal to the full viewport width is used. The browser picks the optional image from a selection of images with widths of 200px, 400px, 800px, 1200px, 1600px and 2000px, keeping in mind image width and screen DPI.</p><h2 id="changing-image-sizes-high-dpi-images--art-direction-use-case">Changing image sizes, high-DPI images &amp; art direction use case</h2><p><span class="feature feature--true">sizes</span> <span class="feature feature--true">dpi</span> <span class="feature feature--false">mime</span> <span class="feature feature--true">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;picture&gt;
+	&lt;source
+		media="(min-width: 1280px)"
+		sizes="50vw"
+		srcset="opera-fullshot-200.jpg 200w,
+				opera-fullshot-400.jpg 400w,
+				opera-fullshot-800.jpg 800w,
+				opera-fullshot-1200.jpg 1200w,
+				opera-fullshot-1600.jpg 1600w,
+				opera-fullshot-2000.jpg 2000w"&gt;
+	&lt;img
+		src="opera-closeup-400.jpg" alt="The Oslo Opera House"
+		sizes="(min-width: 640px) 60vw, 100vw"
+		srcset="opera-closeup-200.jpg 200w,
+				opera-closeup-400.jpg 400w,
+				opera-closeup-800.jpg 800w,
+				opera-closeup-1200.jpg 1200w,
+				opera-closeup-1600.jpg 1600w,
+				opera-closeup-2000.jpg 2000w"&gt;
+&lt;/picture&gt;
+</code></pre></div><p>For browser windows with a width of 1280 CSS pixels and wider, a full-shot photo with a width of 50% of the viewport width is used; for browser windows with a width of 640-1279 CSS pixels, a photo with a width of 60% of the viewport width is used; for less wide browser windows, a photo with a width that is equal to the full viewport width is used. In each case, the browser picks the optional image from a selection of images with widths of 200px, 400px, 800px, 1200px, 1600px and 2000px, keeping in mind image width and screen DPI.</p><h2 id="changing-image-sizes-high-dpi-images--different-image-types-use-case">Changing image sizes, high-DPI images &amp; different image types use case</h2><p><span class="feature feature--true">sizes</span> <span class="feature feature--true">dpi</span> <span class="feature feature--true">mime</span> <span class="feature feature--false">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;picture&gt;
+	&lt;source
+		sizes="(min-width: 640px) 60vw, 100vw"
+		srcset="opera-200.webp 200w,
+				opera-400.webp 400w,
+				opera-800.webp 800w,
+				opera-1200.webp 1200w,
+				opera-1600.webp 1600w,
+				opera-2000.webp 2000w"
+		type="image/webp"&gt;
+	&lt;img
+		src="opera-400.jpg" alt="The Oslo Opera House"
+		sizes="(min-width: 640px) 60vw, 100vw"
+		srcset="opera-200.jpg 200w,
+				opera-400.jpg 400w,
+				opera-800.jpg 800w,
+				opera-1200.jpg 1200w,
+				opera-1600.jpg 1600w,
+				opera-2000.jpg 2000w"&gt;
+&lt;/picture&gt;
+</code></pre></div><p>For browser windows with a width of 640 CSS pixels and wider, a photo with a width of 60% of the viewport width is used; for less wide browser windows, a photo with a width that is equal to the full viewport width is used. The browser picks the optional image from a selection of images with widths of 200px, 400px, 800px, 1200px, 1600px and 2000px, keeping in mind image width and screen DPI. These photos are served as WebP to browsers that support it; other browsers get JPG.</p><h2 id="changing-image-sizes-high-dpi-images-different-image-types--art-direction-use-case">Changing image sizes, high-DPI images, different image types &amp; art direction use case</h2><p><span class="feature feature--true">sizes</span> <span class="feature feature--true">dpi</span> <span class="feature feature--true">mime</span> <span class="feature feature--true">art</span></p><div class="highlighter-rouge"><pre class="highlight"><code>&lt;picture&gt;
+	&lt;source
+		media="(min-width: 1280px)"
+		sizes="50vw"
+		srcset="opera-fullshot-200.webp 200w,
+				opera-fullshot-400.webp 400w,
+				opera-fullshot-800.webp 800w,
+				opera-fullshot-1200.webp 1200w,
+				opera-fullshot-1600.webp 1600w,
+				opera-fullshot-2000.webp 2000w"
+		type="image/webp"&gt;
+	&lt;source
+		sizes="(min-width: 640px) 60vw, 100vw"
+		srcset="opera-closeup-200.webp 200w,
+				opera-closeup-400.webp 400w,
+				opera-closeup-800.webp 800w,
+				opera-closeup-1200.webp 1200w,
+				opera-closeup-1600.webp 1600w,
+				opera-closeup-2000.webp 2000w"
+		type="image/webp"&gt;
+	&lt;source
+		media="(min-width: 1280px)"
+		sizes="50vw"
+		srcset="opera-fullshot-200.jpg 200w,
+				opera-fullshot-400.jpg 400w,
+				opera-fullshot-800.jpg 800w,
+				opera-fullshot-1200.jpg 1200w,
+				opera-fullshot-1600.jpg 1800w,
+				opera-fullshot-2000.jpg 2000w"&gt;
+	&lt;img
+		src="opera-closeup-400.jpg" alt="The Oslo Opera House"
+		sizes="(min-width: 640px) 60vw, 100vw"
+		srcset="opera-closeup-200.jpg 200w,
+				opera-closeup-400.jpg 400w,
+				opera-closeup-800.jpg 800w,
+				opera-closeup-1200.jpg 1200w,
+				opera-closeup-1600.jpg 1600w,
+				opera-closeup-2000.jpg 2000w"&gt;
+&lt;/picture&gt;
+</code></pre></div><p>For browser windows with a width of 1280 CSS pixels and wider, a full-shot photo with a width of 50% of the viewport width is used; for browser windows with a width of 640-1279 CSS pixels, a photo with a width of 60% of the viewport width is used; for less wide browser windows, a photo with a width that is equal to the full viewport width is used. In each case, the browser picks the optional image from a selection of images with widths of 200px, 400px, 800px, 1200px, 1600px and 2000px, keeping in mind image width and screen DPI. These photos are served as WebP to browsers that support it; other browsers get JPG.</p><h2 id="there-is-more">There is more!</h2><p>Don’t worry if you haven’t understood this fully! Soon, we’ll publish an in-depth tutorial article on <code class="highlighter-rouge">&lt;picture&gt;</code> and responsive images. In the meantime, enjoy preparing to save your boss’ and customers’ bandwidth, and making your site even more performant.</p><p><strong>Update</strong>: we’ve published a <a href="https://web.archive.org/web/20240630080840/https://dev.opera.com/articles/native-responsive-images/">Native responsive images article</a>, so be sure to check it out!</p></div></article></div><div class="layout__aside"><p class="authors authors--fixed"><a class="authors__link" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/authors/andreas-bovens/"><img class="authors__picture authors__picture--rounded" src="../../../../../20240630080840im_/https:/dev.opera.com/authors/andreas-bovens.jpg" alt="Andreas Bovens"><span class="authors__name">Andreas Bovens</span></a></p><p class="entry">Published on <time datetime="2014-07-22">22 July 2014 </time>in <a class="entry__category" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/articles/">Articles</a>. Available in <a class="entry__link" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/articles/ja/responsive-images/">Japanese</a>, English. <a class="entry__link" href="https://web.archive.org/web/20240630080840/https://github.com/operasoftware/devopera/edit/master/src/articles/_posts/2014-07-22-responsive-images.md">Edit this article on GitHub</a>. <small>Licensed under a <a class="entry__link" href="https://web.archive.org/web/20240630080840/http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0 Unported</a> license.</small></p><ul class="tags"><li class="tags__item"><a class="tags__link" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/tags/html/">html</a></li><li class="tags__item"><a class="tags__link" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/tags/media/">media</a></li><li class="tags__item"><a class="tags__link" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/tags/media-queries/">media-queries</a></li><li class="tags__item"><a class="tags__link" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/tags/picture/">picture</a></li><li class="tags__item"><a class="tags__link" href="https://web.archive.org/web/20240630080840/https://dev.opera.com/tags/rwd/">rwd</a></li></ul></div></main><script src="../../../../../20240630080840js_/https:/dev.opera.com/scripts/highlight.js"></script><script>hljs.initHighlightingOnLoad();</script><footer class="footer"><p class="footer__copy">Copyright © 2006—2024 Opera Norway AS. Some rights reserved. <a class="footer__link footer__link--contribute" href="https://web.archive.org/web/20240630080840/https://github.com/operasoftware/devopera/blob/master/CONTRIBUTING.md">Contribute!</a></p></footer><script>if ('serviceWorker' in navigator) {
+			navigator.serviceWorker.register('/service-worker.js')
+		}</script><noscript><iframe src="../../../../../20240630080840if_/https:/www.googletagmanager.com/ns.html?id=GTM-PRBZ42F" style="display:none"></iframe></noscript><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://web.archive.org/web/20240630080840/https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','GTM-PRBZ42F')</script></body></html><!--
+     FILE ARCHIVED ON 08:08:40 Jun 30, 2024 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 15:07:46 Dec 08, 2024.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+-->
+<!--
+playback timings (ms):
+  captures_list: 0.73
+  exclusion.robots: 0.054
+  exclusion.robots.policy: 0.029
+  esindex: 0.012
+  cdx.remote: 5.271
+  LoadShardBlock: 113.712 (3)
+  PetaboxLoader3.datanode: 94.838 (4)
+  load_resource: 164.945
+  PetaboxLoader3.resolve: 93.952
+-->
